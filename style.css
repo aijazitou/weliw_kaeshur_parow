@@ -111,8 +111,12 @@ h1, h2, h3, h4, h5 {
   break-after: avoid;
 }
 
-h3 {
+h2, h3 {
   text-align: center;
+}
+
+h2 {
+  color: #13bd00;
 }
 
 h5 {
@@ -418,7 +422,9 @@ p {
 
 /* Shared by both kinds of box */
 .sound,
-.sound2 {
+.sound1,
+.sound2,
+.sound3 {
   position: relative;                     /* the number badge is placed inside this box */
   display: flex;
   align-items: center;
@@ -434,17 +440,29 @@ p {
   box-shadow: 0 2px 5px rgba(35, 48, 74, 0.1);
 }
 
+.sound1 {
+  padding: 0.1in 0.4in 0 0.25in;
+}
+
 .sound2 {
+  padding: 0.1in 0.4in 0 0.25in;
+}
+
+.sound3 {
   padding: 0.1in 0.4in 0 0.25in;
 }
 
 /* The only difference: the color */
 .sound  { background-color: var(--text-bg-color3); }
+.sound1 { background-color: var(--text-bg-color4); }
 .sound2 { background-color: var(--text-bg-color4); }
+.sound3 { background-color: var(--text-bg-color3); }
 
 /* Number badge, shared */
 .sound .num,
-.sound2 .num {
+.sound1 .num,
+.sound2 .num,
+.sound3 .num {
   position: absolute;
   top: 0.06in;
   right: 0;                               /* right side, where RTL text starts */
@@ -696,6 +714,26 @@ strong {
   width: 3px;
   height: 0.3in;
   background-color: var(--text-color);
+}
+
+.english_words {
+  /* Font */
+  font-family: Arial, Helvetica, sans-serif;  /* the Kashmiri font has no Latin letters */
+  font-size: 0.9em;                           /* relative to the surrounding Kashmiri text */
+  font-weight: normal;                        /* use bold for stronger emphasis */
+  font-style: normal;                         /* use italic for a lighter look */
+
+  /* Color */
+  color: var(--text-color);                   /* ink blue, same as the page text */
+
+  /* Spacing */
+  letter-spacing: 0.02em;                     /* a little air between English letters */
+  word-spacing: 0;                            /* cancels the 0.2em word spacing set on body */
+  line-height: 1;                             /* keeps the English from making the line taller */
+
+  /* Direction: English reads left to right inside a right-to-left line */
+  direction: ltr;
+  unicode-bidi: isolate;                      /* keeps the English letters in order and the brackets in place */
 }
 
 /* ==========================================================================
