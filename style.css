@@ -116,12 +116,13 @@ h2, h3 {
 }
 
 h2 {
-  color: #13bd00;
+  color: var(--accent-color);
+  font-size: 1.6em;
 }
 
 h5 {
-  color: #03a6e6;
-  font-size: 1.1em;
+  color: var(--accent-color);
+  font-size: 1.2em;
 }
 
 p {
@@ -165,6 +166,7 @@ p {
 
 /* --- 1. HEADER (1.2 inch tall, edge to edge) --- */
 .page-header {
+  position: relative;       /* lets the diacritical mark be placed inside the header */
   width: 100%;
   height: 1.2in;
   border: var(--border-width) solid var(--muted-color);
@@ -627,8 +629,9 @@ p {
 
 
 strong {
-  color: #b84a27; /* warm terracotta/rust that pairs well with soft/warm layouts */
+  color: var(--accent-color); /* warm terracotta/rust that pairs well with soft/warm layouts */
   font-weight: normal;
+  font-size: 1.0em;
 
 }
 
@@ -736,6 +739,52 @@ strong {
   unicode-bidi: isolate;                      /* keeps the English letters in order and the brackets in place */
 }
 
+.diacritical-marks {
+  position: absolute;
+  left: 1.5in;                           /* gap from the left edge of the header */
+  top: 50%;
+  margin-top: 0.05in;                     /* matches the title, which sits 0.05in below the middle */
+  transform: translateY(-50%);            /* centers the picture on that line */
+  height: 0.8in;                          /* size of the picture */
+  width: auto;                            /* keeps the proportions */
+}
+
+/* Add this second class to center a picture on its own line */
+.diacritical-marks-center {
+  display: block;
+  width: 1in;
+  margin: 0.1in auto;
+}
+
+/* Highlighted letters inside text */
+.hl {
+  color: var(--accent-color);             /* chinar red */
+}
+
+/* Space after the "سوال :" and "جواب :" labels */
+.qa-label {
+  margin-inline-end: 0.4em;
+}
+
+.images {
+  display: flex;
+  justify-content: center;                /* centers the pair on the page */
+  margin: 0.1in 0;
+}
+
+.image {
+  display: flex;                          /* puts the pictures side by side */
+  justify-content: center;
+  align-items: center;                    /* lines them up vertically */
+  gap: 0.5in;                             /* space between the two pictures */
+}
+
+.image img {
+  width: 2in;                             /* the size of each picture; change this to experiment */
+  max-width: 30%;                         /* two pictures never go wider than the page, even on phones */
+  height: auto;                           /* keeps the proportions */
+}
+
 /* ==========================================================================
    4. PHONE LAYOUT (screens only; laptop and print stay 7in x 10in)
    Keep this section last, so it overrides the rules above.
@@ -771,6 +820,10 @@ strong {
   .header-bottom {
     font-size: 22pt;
     text-align: center;
+  }
+  .diacritical-marks {
+    left: 0.5rem;
+    height: 0.45in;
   }
 
   .page-main {
